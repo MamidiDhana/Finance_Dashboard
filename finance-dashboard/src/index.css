@@ -1,0 +1,60 @@
+:root {
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  line-height: 1.45;
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --bg: #f1f4f9;
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-solid: #ffffff;
+  --text: #16243a;
+  --subtext: #4f5f74;
+  --line: #d5e1ee;
+  --accent: #1f7a8c;
+  --accent-contrast: #f4fcff;
+  --chip: #edf3fa;
+  --shadow: 0 10px 24px rgba(36, 53, 79, 0.08);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0f1724;
+  --surface: rgba(25, 36, 52, 0.84);
+  --surface-solid: #1a2538;
+  --text: #e3ecf7;
+  --subtext: #9eb1c8;
+  --line: #2e3f57;
+  --accent: #58b3c6;
+  --accent-contrast: #04131b;
+  --chip: #24344b;
+  --shadow: 0 10px 24px rgba(0, 0, 0, 0.32);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 10% 10%, #dce7ff 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, #d5f5ef 0%, transparent 30%),
+    var(--bg);
+  color: var(--text);
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at 10% 10%, #11304b 0%, transparent 35%),
+    radial-gradient(circle at 90% 20%, #0d3b3f 0%, transparent 30%),
+    var(--bg);
+}
+
+#root {
+  min-height: 100vh;
+}

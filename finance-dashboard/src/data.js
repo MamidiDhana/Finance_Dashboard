@@ -1,0 +1,178 @@
+export const transactionsData = [
+	{
+		id: 1,
+		date: "2026-01-05",
+		amount: 52000,
+		category: "Salary",
+		type: "income",
+	},
+	{
+		id: 2,
+		date: "2026-01-08",
+		amount: 4800,
+		category: "Rent",
+		type: "expense",
+	},
+	{
+		id: 3,
+		date: "2026-01-12",
+		amount: 2400,
+		category: "Groceries",
+		type: "expense",
+	},
+	{
+		id: 4,
+		date: "2026-01-19",
+		amount: 1800,
+		category: "Transport",
+		type: "expense",
+	},
+	{
+		id: 5,
+		date: "2026-02-03",
+		amount: 52000,
+		category: "Salary",
+		type: "income",
+	},
+	{
+		id: 6,
+		date: "2026-02-09",
+		amount: 5100,
+		category: "Rent",
+		type: "expense",
+	},
+	{
+		id: 7,
+		date: "2026-02-13",
+		amount: 2600,
+		category: "Groceries",
+		type: "expense",
+	},
+	{
+		id: 8,
+		date: "2026-02-21",
+		amount: 7200,
+		category: "Freelance",
+		type: "income",
+	},
+	{
+		id: 9,
+		date: "2026-03-05",
+		amount: 52000,
+		category: "Salary",
+		type: "income",
+	},
+	{
+		id: 10,
+		date: "2026-03-10",
+		amount: 5500,
+		category: "Rent",
+		type: "expense",
+	},
+	{
+		id: 11,
+		date: "2026-03-18",
+		amount: 3200,
+		category: "Utilities",
+		type: "expense",
+	},
+	{
+		id: 12,
+		date: "2026-03-25",
+		amount: 2800,
+		category: "Health",
+		type: "expense",
+	},
+	{
+		id: 13,
+		date: "2026-04-02",
+		amount: 52000,
+		category: "Salary",
+		type: "income",
+	},
+	{
+		id: 14,
+		date: "2026-04-07",
+		amount: 6200,
+		category: "Rent",
+		type: "expense",
+	},
+	{
+		id: 15,
+		date: "2026-04-11",
+		amount: 3400,
+		category: "Groceries",
+		type: "expense",
+	},
+	{
+		id: 16,
+		date: "2026-04-15",
+		amount: 1900,
+		category: "Transport",
+		type: "expense",
+	},
+	{
+		id: 17,
+		date: "2026-04-18",
+		amount: 4500,
+		category: "Bonus",
+		type: "income",
+	},
+	{
+		id: 18,
+		date: "2026-04-22",
+		amount: 2600,
+		category: "Dining",
+		type: "expense",
+	},
+	{
+		id: 19,
+		date: "2026-05-03",
+		amount: 52000,
+		category: "Salary",
+		type: "income",
+	},
+	{
+		id: 20,
+		date: "2026-05-08",
+		amount: 5700,
+		category: "Rent",
+		type: "expense",
+	},
+	{
+		id: 21,
+		date: "2026-05-14",
+		amount: 3100,
+		category: "Utilities",
+		type: "expense",
+	},
+	{
+		id: 22,
+		date: "2026-05-19",
+		amount: 8600,
+		category: "Freelance",
+		type: "income",
+	},
+	{
+		id: 23,
+		date: "2026-05-24",
+		amount: 2900,
+		category: "Health",
+		type: "expense",
+	},
+	{
+		id: 24,
+		date: "2026-05-27",
+		amount: 2200,
+		category: "Entertainment",
+		type: "expense",
+	},
+];
+
+export function fetchMockTransactions() {
+	return new Promise((resolve) => {
+		setTimeout(() => {
+			resolve(transactionsData);
+		}, 650);
+	});
+}
