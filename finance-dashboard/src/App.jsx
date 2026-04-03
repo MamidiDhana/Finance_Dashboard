@@ -25,6 +25,11 @@ function readStorage(key, fallback) {
   }
 }
 
+function getStoredTransactions() {
+  const savedTransactions = readStorage(STORAGE_KEYS.transactions, null);
+  return Array.isArray(savedTransactions) ? savedTransactions : null;
+}
+
 function App() {
   const [role, setRole] = useState(() =>
     readStorage(STORAGE_KEYS.role, "viewer"),
@@ -32,8 +37,8 @@ function App() {
   const [theme, setTheme] = useState(() =>
     readStorage(STORAGE_KEYS.theme, "light"),
   );
-  const [transactions, setTransactions] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [transactions, setTransactions] = useState(() => getStoredTransactions() ?? []);
+  const [isLoading, setIsLoading] = useState(() => getStoredTransactions() === null);
   const [monthlyGoalPercent, setMonthlyGoalPercent] = useState(20);
   const [editingTransaction, setEditingTransaction] = useState(null);
   const [filters, setFilters] = useState({
@@ -57,13 +62,7 @@ function App() {
   }, [role]);
 
   useEffect(() => {
-    const savedTransactions = readStorage(STORAGE_KEYS.transactions, null);
-
-    if (savedTransactions && Array.isArray(savedTransactions)) {
-      setTransactions(savedTransactions);
-      setIsLoading(false);
-      return;
-    }
+    if (!isLoading) return;
 
     let mounted = true;
     fetchMockTransactions().then((response) => {
@@ -75,15 +74,13 @@ function App() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [isLoading]);
 
   useEffect(() => {
-    if (transactions.length > 0) {
-      localStorage.setItem(
-        STORAGE_KEYS.transactions,
-        JSON.stringify(transactions),
-      );
-    }
+    localStorage.setItem(
+      STORAGE_KEYS.transactions,
+      JSON.stringify(transactions),
+    );
   }, [transactions]);
 
   const displayedTransactions = useMemo(() => {
